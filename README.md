@@ -8,4 +8,4 @@ Squads and ratings are fan-made estimates for the 2026/27 season. Badges and kit
 
 ## Also in this repo
 
-[Grove Tycoon](grove-tycoon/) is an idle tree-farming tycoon game for Android, with a ready-to-install APK and a Play Store bundle in `grove-tycoon/dist/`.
+[Grove Tycoon](grove-tycoon/) is an idle tree-farming tycoon game for Android and the browser. The Android APK and Play Store bundle are in `grove-tycoon/dist/`, and the browser version is in `grove-tycoon/play/`.

@@ -12,6 +12,16 @@ An idle tree-farming tycoon for Android. Plant trees, water them, harvest them f
 
 The `.aab` file next to it is the version you upload to Google Play.
 
+## Play in your browser
+
+The same game also runs in any modern browser, on iPhone, iPad, Android or a computer:
+
+- **On claude.ai:** https://claude.ai/artifact/UkxTGioeyEajn34d8mCqoL (private until you share it from its Share menu). When you're signed in, progress is kept in your own private save, so it follows you between devices.
+- **On GitHub Pages:** `https://valaevix-cell.github.io/Gaffer27/grove-tycoon/play/` once this folder is on the branch Pages serves. Progress is saved in the browser. On a phone, use "Add to Home Screen" for a full-screen app.
+- **Locally:** open `play/index.html`.
+
+Controls: tap or click to plant, water and harvest, and drag across trees to harvest several. The mouse wheel scrolls panels, and Esc closes them.
+
 ## What's in the game
 
 - **13 tree species**, each drawn and animated differently: Oak, Birch, Pine, Apple, Cherry Blossom, Maple, Palm, Baobab, Redwood, Crystal, Ember, Cosmic and Money Tree.
@@ -39,6 +49,8 @@ app/src/main/java/com/grovetycoon/game/
     Fx.java        pooled particles and floating text
     Sfx.java       sound synthesis
   MainActivity.java, GameView.java, AndroidGfx.java, AndroidPlatform.java   the Android layer
+web/               browser layer (TeaVM): WebMain, WebGfx (canvas), WebPlatform, plus shell.html
+play/              the built browser game (index.html is self-contained)
 tools/src/         desktop tools: screenshots, icon renderer, balance-simulation bot
 store/             Play Store graphics and listing text
 privacy.html       privacy policy (served by GitHub Pages)
@@ -58,6 +70,8 @@ sudo apt-get install aapt apksigner zipalign dalvik-exchange android-sdk-platfor
 `build.sh` uses the Debian/Ubuntu Android command-line tools, so it doesn't need Android Studio or the SDK manager. The first run downloads bundletool from GitHub.
 
 **Android Studio:** open this folder and build normally. The Gradle files (AGP 8.11.1, compile/target SDK 36) build the same sources; `app/build.gradle` signs release builds with `keystore/keystore.properties` if it exists. If Android Studio offers to upgrade the Android Gradle Plugin, accept.
+
+**Browser version:** `./build-web.sh` compiles the same Java core to JavaScript with [TeaVM](https://teavm.org) (via Maven) and bundles it into `play/index.html`, about 180 KB.
 
 **Version numbers** live in `app/build.gradle` (`versionCode`, `versionName`); `build.sh` reads them from there too.
 

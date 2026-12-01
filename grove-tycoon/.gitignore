@@ -10,3 +10,5 @@ local.properties
 *.iml
 app/build/
 *.idsig
+web/target/
+web/build/

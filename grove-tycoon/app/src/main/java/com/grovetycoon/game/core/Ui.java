@@ -23,6 +23,7 @@ final class Ui {
     float flash;
     private int shownModal;
     private float intro = 2.4f;
+    String privacyText;
 
     private String toastS;
     private int toastC;
@@ -118,7 +119,8 @@ final class Ui {
             case M_PRIVACY:
                 mTitle = "Privacy";
                 mColor = BLUE;
-                mBody = "Grove Tycoon collects no personal data. There are no ads, no accounts and no tracking, "
+                mBody = privacyText != null ? privacyText
+                        : "Grove Tycoon collects no personal data. There are no ads, no accounts and no tracking, "
                         + "and the game never connects to the internet.\n\nYour progress is saved only on this "
                         + "device (and in your phone's own backup, if you have that turned on).";
                 break;
@@ -274,6 +276,12 @@ final class Ui {
                 fieldDrag = false;
                 listTouch = false;
         }
+    }
+
+    void wheel(float dy) {
+        if (panel == P_NONE || modal != M_NONE) return;
+        scroll = C.clamp(scroll + dy, 0, scrollMax);
+        scrollV = 0;
     }
 
     void extraTap(float x, float y) {

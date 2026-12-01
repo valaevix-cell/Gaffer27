@@ -687,6 +687,22 @@ public final class Game {
         ui.touch(action, x, y);
     }
 
+    /** Mouse-wheel or trackpad scrolling of the open panel. */
+    public void wheel(float dy) {
+        ui.wheel(dy);
+    }
+
+    /** The current save, for platforms that keep their own copy. */
+    public String exportSave() {
+        lastActive = pf.now();
+        return serialize();
+    }
+
+    /** Replaces the privacy text shown in Settings (the web build says what it stores). */
+    public void setPrivacyText(String text) {
+        ui.privacyText = text;
+    }
+
     /** A second finger tapping the field while the first one is down. */
     public void extraTap(float x, float y) {
         ui.extraTap(x, y);
