@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.grovetycoon.game'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.grovetycoon.game'
+        minSdk 21
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    // Signing reads keystore/keystore.properties (create it with ./make-keystore.sh).
+    def props = new Properties()
+    def propsFile = rootProject.file('keystore/keystore.properties')
+    if (propsFile.exists()) propsFile.withInputStream { props.load(it) }
+
+    signingConfigs {
+        release {
+            if (propsFile.exists()) {
+                storeFile rootProject.file('keystore/' + props['storeFile'])
+                storePassword props['storePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (propsFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
